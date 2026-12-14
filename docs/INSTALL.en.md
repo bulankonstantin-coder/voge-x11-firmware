@@ -1,5 +1,7 @@
 # Installing the VOGE X11 r6g firmware — step by step
 
+> **r6g only.** [M1](M1.md#english) includes a separate MCU image and two confirmations. Do not apply these installation, restart or rollback steps to M1.
+
 [Русский](INSTALL.ru.md) · [Español](INSTALL.es.md) · [README](../README.md)
 
 > ## ⛔ ONLY for the VOGE X11 with factory software 4.9. NOT for X15
@@ -30,7 +32,7 @@ Unofficial, experimental project; everything is at your own risk. Allow about 2 
 | `X11-49-Stock-ROLLBACK.apk` (76.6 MB) | rollback to the factory firmware. Download it now, even if you never use it |
 | `voge900-MOTOHUB-1.0.3.apk` (66.9 MB) | MOTO-HUB: connects the phone to the dashboard and shows Android Auto on its screen. [Release page on GitHub](https://github.com/vuzasyanin/voge900-MOTOHUB/releases/tag/1.0.3) (download the `.apk` under Assets, not the source code) |
 
-The first two files are in this repository's [Releases](../../../releases). Checksums are in section 13 and in `SHA256SUMS.txt`.
+The first two files are in this repository's [r6g](https://github.com/bulankonstantin-coder/voge-x11-firmware/releases/tag/r6g). Checksums are in section 13 and in `SHA256SUMS.txt`.
 
 ## 3. Check your dashboard (stop conditions)
 
@@ -80,7 +82,7 @@ Leave the hotspot on from now on.
 2. On the dashboard, stay on the factory **Account** screen (if our r6f/r6g is already installed, see 6.1). Press nothing else on it.
 3. Open the firmware app on the phone (Account screen). Within a few seconds (up to 3 minutes) a line **"IP … is connected"** and a **"SYSTEM"** row with the version appear.
    - **SYSTEM must say 4.9.** If not, do not continue.
-   - There must be an **"OS"** row with the box ticked. There must be no "MCU" row; if one appears, untick it.
+   - Only **OS** should be selected in r6g. If you see an MCU row, stop and verify the APK before transfer.
    - If it does not connect within 3 minutes: do not reboot anything. Check the name (lowercase), the password, 2.4 GHz and that the hotspot is on. Photograph the dashboard screen and the hotspot screen on the phone (it shows how many devices are connected).
 4. Tap the upload icon in the app and choose **`GEMINI_PACK_16L_FINAL_R6G.BIN`**. A prompt appears on the dashboard (for example "Please check the dashboard upgrade") — confirm with **"Ok"**.
 5. Wait **up to 15 minutes**. The dashboard restarts by itself when it finishes.
@@ -89,7 +91,7 @@ Leave the hotspot on from now on.
 
 **If something goes wrong.** If the app shows an error, leave the ignition and the connection as they are, photograph both screens and describe what happened. While the dashboard is writing or restarting, or if you do not know how the write ended, **starting the flashing again is dangerous**. After the normal screen is back and the cause is known, one more attempt at most is allowed. If there is no normal screen 5 minutes after the automatic restart, switch the ignition off and on once; if that does not help, flash nothing more, photograph the screen and describe it in Issues.
 
-### 6.1. Updating from r6f or r6g to another build
+### 6.1. Updating from r6f to r6g or reinstalling r6g
 
 If our firmware is already on the dashboard, it does not look for the phone's hotspot after switching on. Wait about 15 seconds after switching the ignition on, open the ↑ menu (section 9) → the **"Firmware"** tab (four ↑ presses from "Road") → wait 5 seconds without pressing anything (on a remote with ENT, press ENT) until "CLUSTER STATUS" shows **CONNECTED** (up to 3 minutes). Continue from step 3. If the ↑ menu does not open, do four quick ignition cycles (section 10): the factory screen opens and the dashboard finds your hotspot by itself.
 
@@ -152,6 +154,8 @@ Take photos in good light, the whole screen, no glare. Never test while riding. 
 
 ## 10. Rollback and emergency exit
 
+> **Neither the r6g rollback APK nor quick ignition cycles can restore the instrument cluster MCU.**
+
 ### Rollback to the factory firmware
 
 1. Install `X11-49-Stock-ROLLBACK.apk`. It replaces the r6g app of the public build (same app, same signature). If you installed **your own** installer ([KEYS.md](KEYS.md)), its signature differs: uninstall it from the phone first. Its name is "X11 · ОТКАТ на заводскую" ("rollback to factory") with a red plate "ОТКАТ НА ЗАВОДСКУЮ" at the bottom.
@@ -180,7 +184,7 @@ The rollback restores the factory system and interface partitions. **It does not
 
 ## 12. How to report a problem
 
-Open an [Issue](../../../issues/new/choose) with the template. Attach: a photo of the version screen **before** flashing (it shows the dashboard is an X11); the firmware version (`r6g`); the phone model, Android and Android Auto versions; the MOTO-HUB log (Settings → Diagnostics → Application logs → Share); photos or video of the screen, what you did and when. Blur MAC addresses, serial numbers and network names before posting if you do not want to show them. Reports without confirmation that the dashboard is an **X11**, not an X15, are not handled.
+Open an [Issue](https://github.com/bulankonstantin-coder/voge-x11-firmware/issues/new/choose) with the template. Attach: a photo of the version screen **before** flashing (it shows the dashboard is an X11); the firmware version (`r6g`); the phone model, Android and Android Auto versions; the MOTO-HUB log (Settings → Diagnostics → Application logs → Share); photos or video of the screen, what you did and when. Blur MAC addresses, serial numbers and network names before posting if you do not want to show them. Reports without confirmation that the dashboard is an **X11**, not an X15, are not handled.
 
 ## 13. Checksums (SHA-256)
 

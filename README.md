@@ -1,9 +1,15 @@
-# VOGE X11 · Android Auto · «Два борта» / "Two sides" / «Dos bandas» (r6g)
+# VOGE X11 · Android Auto · M1 / r6g
 
 > ## ⛔ ТОЛЬКО ДЛЯ ПРИБОРКИ VOGE X11 · НЕ ДЛЯ X15
 > ## ⛔ ONLY for the VOGE X11 dashboard · NOT for X15
 > ## ⛔ SOLO para el cuadro VOGE X11 · NO para X15
->
+
+| [M1 · MCU + OS · TEST](https://github.com/bulankonstantin-coder/voge-x11-firmware/releases/tag/m1) | [r6g · OS](https://github.com/bulankonstantin-coder/voge-x11-firmware/releases/tag/r6g) |
+| --- | --- |
+| **RU** · Только стенд. X11 с HMI 4.9 и MCU v16. Меню ↑ и шкала топлива. **Откат экрана не восстанавливает MCU.** [Проверка без записи](docs/M1.md#русский) | Только система экрана. [Инструкция r6g](docs/INSTALL.ru.md) |
+| **EN** · Bench only. X11 with HMI 4.9 and MCU v16. ↑ menu and fuel gauge. **Display rollback cannot restore the MCU.** [Check without writing](docs/M1.md#english) | Display system only. [r6g guide](docs/INSTALL.en.md) |
+| **ES** · Solo banco de pruebas. X11 con HMI 4.9 y MCU v16. Menú ↑ e indicador de combustible. **Restaurar la pantalla no recupera el MCU.** [Comprobar sin grabar](docs/M1.md#español) | Solo sistema de la pantalla. [Guía de r6g](docs/INSTALL.es.md) |
+
 > **RU.** Прошивка сделана и проверялась **только для приборки VOGE X11 с заводской версией 4.9 (HMI V4.9)**. Это **не прошивка для X15** и не для любой другой приборки или модели. Запись её на X15 или на другую приборку может сделать приборку неработоспособной, восстановление не гарантируется. Если на экране версий («Мой мотоцикл» / «My vehicle») в строках OS, HMI или MCU есть `X15`, или HMI не `V4.9`, или вы просто не уверены — **не ставьте** и спросите в [Issues](../../issues).
 >
 > **EN.** This firmware was built and tested **only for the VOGE X11 dashboard with factory software 4.9 (HMI V4.9)**. It is **not firmware for the X15** and not for any other dashboard or model. Flashing it onto an X15 or any other unit can leave the dashboard unusable, and recovery is not guaranteed. If the version screen ("My motorcycle" / "My vehicle") shows `X15` in the OS, HMI or MCU line, or the HMI is not `V4.9`, or you are simply not sure — **do not install it** and ask in [Issues](../../issues).
@@ -12,13 +18,13 @@
 
 Неофициальный экспериментальный проект: не связан с VOGE, Loncin и производителем приборки; использование на ваш риск, без гарантий. · Unofficial experimental project: not affiliated with VOGE, Loncin or the dashboard manufacturer; use at your own risk, no warranty. · Proyecto experimental no oficial: sin relación con VOGE, Loncin ni el fabricante del cuadro; úsalo bajo tu responsabilidad, sin garantía.
 
-[Русский](#русский) · [English](#english) · [Español](#español) · Установка · Install · Instalación: [RU](docs/INSTALL.ru.md) · [EN](docs/INSTALL.en.md) · [ES](docs/INSTALL.es.md) · Ключи · Keys · Claves: [docs/KEYS.md](docs/KEYS.md) · [NOTICE](NOTICE.md)
+[Русский](#русский) · [English](#english) · [Español](#español) · [M1](docs/M1.md) · [r6g · RU](docs/INSTALL.ru.md) · [r6g · EN](docs/INSTALL.en.md) · [r6g · ES](docs/INSTALL.es.md) · [r6g · Keys](docs/KEYS.md) · [NOTICE](NOTICE.md)
 
 ---
 
 ## Русский
 
-**Состояние.** Выпуск r6g (предварительный, экспериментальный) выложен в [Releases](../../releases): APK прошивки, файл отката и `SHA256SUMS.txt`. **В публичной сборке нет ключа диагностики и служебных ключей автора**: служба диагностики выключена; свой ключ можно подставить инструментом [`tools/personalize.py`](tools/personalize.py) (см. [docs/KEYS.md](docs/KEYS.md)). Перед записью прочитайте инструкцию целиком.
+**Ниже описана r6g.** [Скачать r6g](https://github.com/bulankonstantin-coder/voge-x11-firmware/releases/tag/r6g) с пакетом отката экрана и контрольными суммами. Эта версия обновляет только систему экрана. Для стендовой M1 с записью MCU откройте [отдельное описание](docs/M1.md#русский).
 
 ### Что это
 
@@ -44,7 +50,7 @@
 
 ### Чего здесь нет
 
-- Прошивка **не меняет блок управления мотоцикла (MCU)** и заводские данные приборки (серийный номер и т. п.). Пишутся только небольшие служебные файлы (счётчики запуска, журнал Wi-Fi до 3 КБ). Загрузочная анимация в образе убрана, логотип заменён статичным кадром; при откате они **не** возвращаются.
+- r6g **не меняет микроконтроллер приборки (MCU)** и заводские данные приборки (серийный номер и т. п.). Пишутся только небольшие служебные файлы (счётчики запуска, журнал Wi-Fi до 3 КБ). Загрузочная анимация в образе убрана, логотип заменён статичным кадром; при откате они **не** возвращаются.
 - Приёмнику Android Auto на приборке нужен идентификатор устройства. На этих приборках заводской идентификатор пуст, поэтому прошивка подставляет приёмнику **общий встроенный тестовый идентификатор, только в оперативной памяти** (в заводские данные ничего не пишется). Это тестовый идентификатор: примет ли его сторона телефона и производителя, сейчас и в будущем, от нас не зависит и не гарантируется.
 - Это не замена навигатору и не штатное приложение VOGE. Не пользуйтесь телефоном и приборкой на ходу.
 
@@ -61,22 +67,22 @@
 3. Если где-то стоит **X15** (например `SS621X15-HMI-V1.8`), HMI не `V4.9` или экрана версий нет — **остановитесь**.
 4. В приложении для записи строка **SYSTEM** тоже должна показывать **4.9**.
 
-### Скачать
+### Скачать r6g
 
-[Releases](../../releases): APK прошивки `X11-16L-FINAL-r6g-public.apk` (приложение «X11 16L · r6g Лампы и шкала», вверху оранжевая плашка «X11» и чёрная полоса «ТОЛЬКО X11 · НЕ ДЛЯ X15», внизу «ПРОШИВКА r6g») и файл отката на заводскую. Это **публичная сборка**: ключа диагностики автора в ней нет ([docs/KEYS.md](docs/KEYS.md)). Сверяйте SHA-256 с `SHA256SUMS.txt`. Если цвет, надпись или модель не совпадают — **ничего не записывайте**.
+[r6g](https://github.com/bulankonstantin-coder/voge-x11-firmware/releases/tag/r6g): APK прошивки `X11-16L-FINAL-r6g-public.apk` (приложение «X11 16L · r6g Лампы и шкала», вверху оранжевая плашка «X11» и чёрная полоса «ТОЛЬКО X11 · НЕ ДЛЯ X15», внизу «ПРОШИВКА r6g») и файл отката на заводскую. Это **публичная сборка**: ключа диагностики автора в ней нет ([docs/KEYS.md](docs/KEYS.md)). Сверяйте SHA-256 с `SHA256SUMS.txt`. Если цвет, надпись или модель не совпадают — **ничего не записывайте**.
 
-### Установка (кратко)
+### Установка r6g
 
 Полная пошаговая инструкция — [docs/INSTALL.ru.md](docs/INSTALL.ru.md). Читайте её целиком, прежде чем начать. Коротко:
 
 1. Проверьте приборку (см. выше). Скачайте прошивку, файл отката и MOTO-HUB заранее.
 2. На телефоне: VPN выключить, удалить заводское «Sansan Dashboard Assistant» (подпись другая), установить APK прошивки.
 3. Создать на телефоне точку доступа с именем `VOGE-xxxx` (как на экране приборки), пароль `88888888`, WPA2, 2,4 ГГц.
-4. Приборка стоит на заводском экране **Account**. В приложении (экран Account) дождаться «IP … is connected» и строки SYSTEM = **4.9**; строка «OS» должна быть с отметкой, строки «MCU» быть не должно (появилась — снять отметку). Затем значок загрузки → `GEMINI_PACK_16L_FINAL_R6G.BIN` → подтвердить Ok на приборке → ждать до 15 минут, зажигание не выключать. Не подключилось за 3 минуты — ничего не перезагружать.
+4. Оставьте приборку на экране **Account**. Дождитесь «IP … is connected» и SYSTEM **4.9**. В r6g отмечена только OS. **Появилась строка MCU — остановитесь и проверьте файл до передачи.** В r6g используется `GEMINI_PACK_16L_FINAL_R6G.BIN`. Дальше следуйте [разделу 6](docs/INSTALL.ru.md).
 5. После перезагрузки выключить зажигание на минуту и включить: первая загрузка может быть дольше обычной, проверять нужно на второй.
 6. Выключить точку доступа: приборка сама раздаёт `VOGE-5G-xxxx` (пароль `88888888`). Настроить MOTO-HUB (поля Top 0 / Bottom 0 / Left 100 / Right 73, Manual, Fill and crop) и подключить Android Auto.
 
-### Откат
+### Откат экрана r6g
 
 Файл `X11-49-Stock-ROLLBACK.apk` возвращает заводские разделы системы и интерфейса (не возвращает заводскую анимацию и логотип загрузки). Порядок — в [docs/INSTALL.ru.md](docs/INSTALL.ru.md#10-откат-и-аварийный-выход). Скачайте его **до** начала. **Пакет отката проверен как пакет (состав, контрольные суммы), но на реальной приборке не проверялся: подтверждений его запуска на железе нет.**
 
@@ -108,7 +114,7 @@
 
 ## English
 
-**Status.** The r6g release (pre-release, experimental) is in [Releases](../../releases): the firmware APK, the rollback file and `SHA256SUMS.txt`. **The public build contains no diagnostics key and none of the author's service keys**: the diagnostics service is off; you can put in your own key with [`tools/personalize.py`](tools/personalize.py) (see [docs/KEYS.md](docs/KEYS.md)). Read the guide in full before flashing.
+**The following guide covers r6g.** [Download r6g](https://github.com/bulankonstantin-coder/voge-x11-firmware/releases/tag/r6g) with the display rollback APK and checksums. This version updates the display system only. For M1 bench tests involving the MCU, read the [separate M1 notes](docs/M1.md#english).
 
 ### What it is
 
@@ -134,7 +140,7 @@ Unofficial, experimental interface firmware for the **VOGE X11** TFT dashboard (
 
 ### What this is not
 
-- The firmware **does not change the motorcycle's control unit (MCU)** or the dashboard's factory data (serial number etc.). It writes only a few small service files (start-up counters, a Wi-Fi log of up to 3 KB). The boot animation is removed from the image and the logo is replaced by a still frame; the rollback does **not** bring them back.
+- r6g **does not change the instrument cluster microcontroller (MCU)** or the dashboard's factory data (serial number etc.). It writes only a few small service files (start-up counters, a Wi-Fi log of up to 3 KB). The boot animation is removed from the image and the logo is replaced by a still frame; the rollback does **not** bring them back.
 - The Android Auto receiver on the dashboard needs a device identifier. On these units the factory identifier is empty, so the firmware gives the receiver a **shared built-in test identifier, in RAM only** (nothing is written to the factory data). It is a test identifier: whether the phone or manufacturer side accepts it, now or later, is outside our control and not guaranteed.
 - It is not a replacement for a GPS navigation device or for the official VOGE app. Do not use the phone or the dashboard while riding.
 
@@ -151,22 +157,22 @@ Unofficial, experimental interface firmware for the **VOGE X11** TFT dashboard (
 3. If any line says **X15** (for example `SS621X15-HMI-V1.8`), the HMI is not `V4.9`, or you cannot find the version screen — **stop**.
 4. In the flashing app, the **SYSTEM** row must also show **4.9**.
 
-### Download
+### Download r6g
 
-[Releases](../../releases): the firmware APK `X11-16L-FINAL-r6g-public.apk` (app "X11 16L · r6g Лампы и шкала": orange "X11" plate and a black bar "ТОЛЬКО X11 · НЕ ДЛЯ X15" ("X11 ONLY · NOT FOR X15") at the top, "ПРОШИВКА r6g" ("FIRMWARE r6g") at the bottom) and the factory rollback file. This is the **public build**: it has no diagnostics key of the author ([docs/KEYS.md](docs/KEYS.md)). Compare the SHA-256 with `SHA256SUMS.txt`. If the colour, the text or the model do not match — **flash nothing**.
+[r6g](https://github.com/bulankonstantin-coder/voge-x11-firmware/releases/tag/r6g): the firmware APK `X11-16L-FINAL-r6g-public.apk` (app "X11 16L · r6g Лампы и шкала": orange "X11" plate and a black bar "ТОЛЬКО X11 · НЕ ДЛЯ X15" ("X11 ONLY · NOT FOR X15") at the top, "ПРОШИВКА r6g" ("FIRMWARE r6g") at the bottom) and the factory rollback file. This is the **public build**: it has no diagnostics key of the author ([docs/KEYS.md](docs/KEYS.md)). Compare the SHA-256 with `SHA256SUMS.txt`. If the colour, the text or the model do not match — **flash nothing**.
 
-### Install (short)
+### Install r6g
 
 Full step-by-step guide: [docs/INSTALL.en.md](docs/INSTALL.en.md). Read all of it before you start. In short:
 
 1. Check your dashboard (above). Download the firmware, the rollback file and MOTO-HUB beforehand.
 2. On the phone: VPN off, uninstall the factory "Sansan Dashboard Assistant" (different signature), install the firmware APK.
 3. Create a hotspot on the phone named `VOGE-xxxx` (as shown on the dashboard), password `88888888`, WPA2, 2.4 GHz.
-4. The dashboard stays on the factory **Account** screen. In the app (Account screen) wait for "IP … is connected" and SYSTEM = **4.9**; the "OS" row must be ticked and there must be no "MCU" row (if there is, untick it). Then upload icon → `GEMINI_PACK_16L_FINAL_R6G.BIN` → confirm Ok on the dashboard → wait up to 15 minutes, do not switch the ignition off. If it does not connect within 3 minutes, do not reboot anything.
+4. Keep the dashboard on the **Account** screen. Wait for “IP … is connected” and SYSTEM **4.9**. Only OS is selected in r6g. **If an MCU row appears, stop and check the package before transfer.** The r6g file is `GEMINI_PACK_16L_FINAL_R6G.BIN`. Continue with [section 6](docs/INSTALL.en.md).
 5. After the reboot, switch the ignition off for a minute and on again: the first boot may take longer than usual, test on the second one.
 6. Turn the hotspot off: the dashboard now broadcasts `VOGE-5G-xxxx` itself (password `88888888`). Set up MOTO-HUB (margins Top 0 / Bottom 0 / Left 100 / Right 73, Manual, Fill and crop) and connect Android Auto.
 
-### Rollback
+### Display rollback for r6g
 
 `X11-49-Stock-ROLLBACK.apk` restores the factory system and interface partitions (it does not bring back the factory boot animation and logo). Steps: [docs/INSTALL.en.md](docs/INSTALL.en.md#10-rollback-and-emergency-exit). Download it **before** you start. **The rollback package has been checked as a package (contents, checksums) but has not been verified on a real dashboard: there is no confirmation of it being run on hardware.**
 
@@ -198,7 +204,7 @@ Legal notes and third-party components: [NOTICE.md](NOTICE.md).
 
 ## Español
 
-**Estado.** La versión r6g (preliminar, experimental) está en [Releases](../../releases): el APK del firmware, el archivo de restauración y `SHA256SUMS.txt`. **La compilación pública no lleva clave de diagnóstico ni ninguna clave de servicio del autor**: el servicio de diagnóstico está apagado; puedes poner tu propia clave con [`tools/personalize.py`](tools/personalize.py) (ver [docs/KEYS.md](docs/KEYS.md)). Lee la guía entera antes de grabar.
+**Esta guía corresponde a r6g.** [Descarga r6g](https://github.com/bulankonstantin-coder/voge-x11-firmware/releases/tag/r6g) con el APK de restauración de la pantalla y las sumas de comprobación. Esta versión solo actualiza el sistema de la pantalla. Para las pruebas de banco con el MCU consulta las [notas de M1](docs/M1.md#español).
 
 ### Qué es
 
@@ -224,7 +230,7 @@ Un firmware de interfaz no oficial y experimental para el cuadro TFT **VOGE X11*
 
 ### Qué no es
 
-- El firmware **no modifica la centralita de la moto (MCU)** ni los datos de fábrica del cuadro (número de serie, etc.). Solo escribe unos pocos archivos de servicio pequeños (contadores de arranque, un registro Wi-Fi de hasta 3 KB). La animación de arranque se ha quitado de la imagen y el logo se ha sustituido por un fotograma fijo; la restauración **no** los devuelve.
+- r6g **no modifica el microcontrolador del cuadro (MCU)** ni los datos de fábrica del cuadro (número de serie, etc.). Solo escribe unos pocos archivos de servicio pequeños (contadores de arranque, un registro Wi-Fi de hasta 3 KB). La animación de arranque se ha quitado de la imagen y el logo se ha sustituido por un fotograma fijo; la restauración **no** los devuelve.
 - El receptor de Android Auto del cuadro necesita un identificador de dispositivo. En estos cuadros el identificador de fábrica está vacío, así que el firmware le da al receptor un **identificador de prueba compartido e integrado, solo en la memoria RAM** (no se escribe nada en los datos de fábrica). Es un identificador de prueba: que el móvil o el fabricante lo acepten, ahora o más adelante, no depende de nosotros y no está garantizado.
 - No sustituye a un navegador GPS ni a la app oficial de VOGE. No uses el móvil ni el cuadro mientras conduces.
 
@@ -241,22 +247,22 @@ Un firmware de interfaz no oficial y experimental para el cuadro TFT **VOGE X11*
 3. Si alguna línea pone **X15** (por ejemplo `SS621X15-HMI-V1.8`), si el HMI no es `V4.9` o no encuentras la pantalla de versiones: **para**.
 4. En la app de grabación, la fila **SYSTEM** también debe poner **4.9**.
 
-### Descarga
+### Descargar r6g
 
-[Releases](../../releases): el APK del firmware `X11-16L-FINAL-r6g-public.apk` (app «X11 16L · r6g Лампы и шкала»: arriba una placa naranja «X11» y una banda negra «ТОЛЬКО X11 · НЕ ДЛЯ X15» («solo X11, no para X15»); abajo «ПРОШИВКА r6g» («firmware r6g»)) y el archivo de restauración de fábrica. Es la **compilación pública**: no lleva la clave de diagnóstico del autor ([docs/KEYS.md](docs/KEYS.md)). Compara el SHA-256 con `SHA256SUMS.txt`. Si el color, el texto o el modelo no coinciden: **no grabes nada**.
+[r6g](https://github.com/bulankonstantin-coder/voge-x11-firmware/releases/tag/r6g): el APK del firmware `X11-16L-FINAL-r6g-public.apk` (app «X11 16L · r6g Лампы и шкала»: arriba una placa naranja «X11» y una banda negra «ТОЛЬКО X11 · НЕ ДЛЯ X15» («solo X11, no para X15»); abajo «ПРОШИВКА r6g» («firmware r6g»)) y el archivo de restauración de fábrica. Es la **compilación pública**: no lleva la clave de diagnóstico del autor ([docs/KEYS.md](docs/KEYS.md)). Compara el SHA-256 con `SHA256SUMS.txt`. Si el color, el texto o el modelo no coinciden: **no grabes nada**.
 
-### Instalación (resumen)
+### Instalación de r6g
 
 Guía completa paso a paso: [docs/INSTALL.es.md](docs/INSTALL.es.md). Léela entera antes de empezar. En resumen:
 
 1. Comprueba tu cuadro (arriba). Descarga antes el firmware, el archivo de restauración y MOTO-HUB.
 2. En el móvil: VPN apagada, desinstala el «Sansan Dashboard Assistant» de fábrica (otra firma) e instala el APK del firmware.
 3. Crea en el móvil un punto de acceso llamado `VOGE-xxxx` (como en el cuadro), contraseña `88888888`, WPA2, 2,4 GHz.
-4. El cuadro se queda en la pantalla de fábrica **Account**. En la app (pantalla Account) espera «IP … is connected» y SYSTEM = **4.9**; la fila «OS» debe estar marcada y no debe haber fila «MCU» (si aparece, desmárcala). Después, icono de subida → `GEMINI_PACK_16L_FINAL_R6G.BIN` → confirma Ok en el cuadro → espera hasta 15 minutos sin apagar el contacto. Si no conecta en 3 minutos, no reinicies nada.
+4. Deja el cuadro en la pantalla **Account**. Espera «IP … is connected» y SYSTEM **4.9**. En r6g solo aparece marcada OS. **Si aparece una fila MCU, detente y comprueba el paquete antes de transferirlo.** El archivo de r6g es `GEMINI_PACK_16L_FINAL_R6G.BIN`. Continúa con la [sección 6](docs/INSTALL.es.md).
 5. Tras el reinicio, apaga el contacto un minuto y vuelve a encender: el primer arranque puede tardar más; prueba en el segundo.
 6. Apaga el punto de acceso: el propio cuadro emite `VOGE-5G-xxxx` (contraseña `88888888`). Configura MOTO-HUB (márgenes Top 0 / Bottom 0 / Left 100 / Right 73, Manual, Fill and crop) y conecta Android Auto.
 
-### Restauración
+### Restauración de la pantalla de r6g
 
 `X11-49-Stock-ROLLBACK.apk` devuelve las particiones de fábrica del sistema y de la interfaz (no devuelve la animación ni el logo de arranque de fábrica). Pasos: [docs/INSTALL.es.md](docs/INSTALL.es.md#10-restauración-y-salida-de-emergencia). Descárgalo **antes** de empezar. **El paquete de restauración se ha comprobado como paquete (contenido, sumas de comprobación), pero no se ha verificado en un cuadro real: no hay confirmación de que se haya ejecutado en el cuadro.**
 

@@ -1,5 +1,7 @@
 # Instalación del firmware VOGE X11 r6g — paso a paso
 
+> **Solo r6g.** [M1](M1.md#español) incluye una imagen del MCU y dos confirmaciones. No uses estos pasos de instalación, reinicio ni restauración para M1.
+
 [Русский](INSTALL.ru.md) · [English](INSTALL.en.md) · [README](../README.md)
 
 > ## ⛔ SOLO para el VOGE X11 con la versión de fábrica 4.9. NO para X15
@@ -30,7 +32,7 @@ Proyecto experimental no oficial; todo bajo tu propia responsabilidad. La primer
 | `X11-49-Stock-ROLLBACK.apk` (76,6 MB) | restauración al firmware de fábrica. Descárgalo ya, aunque no lo uses |
 | `voge900-MOTOHUB-1.0.3.apk` (66,9 MB) | MOTO-HUB: conecta el móvil al cuadro y muestra Android Auto en su pantalla. [Página de la versión en GitHub](https://github.com/vuzasyanin/voge900-MOTOHUB/releases/tag/1.0.3) (descarga el `.apk` de «Assets», no el código fuente) |
 
-Los dos primeros archivos están en [Releases](../../../releases) de este repositorio. Las sumas de comprobación están en la sección 13 y en `SHA256SUMS.txt`.
+Los dos primeros archivos están en [r6g](https://github.com/bulankonstantin-coder/voge-x11-firmware/releases/tag/r6g) de este repositorio. Las sumas de comprobación están en la sección 13 y en `SHA256SUMS.txt`.
 
 ## 3. Comprueba tu cuadro (condiciones de parada)
 
@@ -80,7 +82,7 @@ Deja el punto de acceso encendido a partir de aquí.
 2. En el cuadro, deja abierta la pantalla de fábrica **Account** (si ya tiene nuestro r6f/r6g, mira 6.1). No pulses nada más en él.
 3. Abre en el móvil la app del firmware (pantalla Account). En unos segundos (hasta 3 minutos) aparecen una línea **«IP … is connected»** y una fila **«SYSTEM»** con la versión.
    - **SYSTEM tiene que poner 4.9.** Si pone otra cosa, no sigas.
-   - Debe haber una fila **«OS»** con la casilla marcada. No debe haber fila «MCU»; si apareciera, desmárcala.
+   - En r6g solo debe estar marcada **OS**. Si aparece una fila MCU, detente y verifica el APK antes de transferirlo.
    - Si no conecta en 3 minutos: no reinicies nada. Revisa el nombre (minúsculas), la contraseña, 2,4 GHz y que el punto de acceso siga encendido. Haz una foto de la pantalla del cuadro y otra de la pantalla del punto de acceso del móvil (muestra cuántos dispositivos hay conectados).
 4. Pulsa el icono de subida de la app y elige el archivo **`GEMINI_PACK_16L_FINAL_R6G.BIN`**. En el cuadro saldrá un aviso (por ejemplo «Please check the dashboard upgrade»): confirma con **«Ok»**.
 5. Espera **hasta 15 minutos**. El cuadro se reiniciará por sí mismo cuando termine.
@@ -89,7 +91,7 @@ Deja el punto de acceso encendido a partir de aquí.
 
 **Si algo sale mal.** Si la app muestra un error, deja contacto y conexión como están, fotografía las dos pantallas y describe lo ocurrido. Mientras el cuadro esté grabando o reiniciándose, o si no sabes en qué estado quedó la grabación, **volver a iniciarla es peligroso**. Cuando el cuadro vuelva a la pantalla normal y se conozca la causa, como máximo se permite un reintento. Si 5 minutos después del reinicio automático no hay pantalla normal, apaga y enciende el contacto una vez; si sigue igual, no grabes nada más, haz una foto y descríbelo en Issues.
 
-### 6.1. Actualizar desde r6f o r6g a otra versión
+### 6.1. Actualizar de r6f a r6g o reinstalar r6g
 
 Si el cuadro ya tiene nuestro firmware, no busca por sí solo el punto de acceso del móvil tras encenderse. Espera unos 15 segundos tras dar contacto, abre el menú ↑ (sección 9) → pestaña **«Firmware»** (cuatro pulsaciones de ↑ desde «Carretera») → espera 5 segundos sin pulsar nada (en un mando con ENT, pulsa ENT) hasta que «ESTADO DEL CUADRO» ponga **CONECTADO** (hasta 3 minutos). Sigue desde el paso 3. Si el menú ↑ no se abre, haz cuatro encendidos rápidos (sección 10): se abre la pantalla de fábrica y el cuadro encuentra tu punto de acceso por sí solo.
 
@@ -152,6 +154,8 @@ Haz las fotos con buena luz, la pantalla entera y sin reflejos. Nunca pruebes ci
 
 ## 10. Restauración y salida de emergencia
 
+> **Ni el APK de restauración de r6g ni los encendidos rápidos recuperan el MCU del cuadro.**
+
 ### Restauración al firmware de fábrica
 
 1. Instala `X11-49-Stock-ROLLBACK.apk`. Sustituye a la app r6g de la compilación pública (es la misma app con la misma firma). Si instalaste **tu propio** instalador ([KEYS.md](KEYS.md)), su firma es distinta: desinstálalo primero del móvil. Nombre: «X11 · ОТКАТ на заводскую» («restauración de fábrica»), con una placa roja «ОТКАТ НА ЗАВОДСКУЮ» abajo.
@@ -180,7 +184,7 @@ La restauración devuelve las particiones de fábrica del sistema y de la interf
 
 ## 12. Cómo informar de un problema
 
-Abre un [Issue](../../../issues/new/choose) con la plantilla. Adjunta: una foto de la pantalla de versiones **antes** de grabar (demuestra que es un X11); la versión del firmware (`r6g`); el modelo del móvil y las versiones de Android y de Android Auto; el registro de MOTO-HUB (Settings → Diagnostics → Application logs → Share); fotos o vídeo de la pantalla, qué hiciste y cuándo. Tapa direcciones MAC, números de serie y nombres de red antes de publicar si no quieres mostrarlos. Los informes sin confirmación de que el cuadro es un **X11**, no un X15, no se atienden.
+Abre un [Issue](https://github.com/bulankonstantin-coder/voge-x11-firmware/issues/new/choose) con la plantilla. Adjunta: una foto de la pantalla de versiones **antes** de grabar (demuestra que es un X11); la versión del firmware (`r6g`); el modelo del móvil y las versiones de Android y de Android Auto; el registro de MOTO-HUB (Settings → Diagnostics → Application logs → Share); fotos o vídeo de la pantalla, qué hiciste y cuándo. Tapa direcciones MAC, números de serie y nombres de red antes de publicar si no quieres mostrarlos. Los informes sin confirmación de que el cuadro es un **X11**, no un X15, no se atienden.
 
 ## 13. Sumas de comprobación (SHA-256)
 

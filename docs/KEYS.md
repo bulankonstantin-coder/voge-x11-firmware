@@ -1,5 +1,11 @@
 # Ключи и диагностика · Keys and diagnostics · Claves y diagnóstico (r6g, public build)
 
+> **r6g** · `personalize.py` принимает только APK r6g. В [M1](M1.md) личных ключей нет. Изменение образа нарушит проверку контрольной суммы.
+>
+> `personalize.py` accepts only r6g. [M1](M1.md) omits personal keys. Changing its image invalidates the package checksum.
+>
+> `personalize.py` solo acepta r6g. [M1](M1.md) no incluye claves personales. Modificar la imagen invalida la suma de comprobación.
+
 > ## ⛔ ТОЛЬКО для VOGE X11 · НЕ для X15 · ONLY for the VOGE X11 · NOT for X15 · SOLO para el VOGE X11 · NO para X15
 
 [Русский](#русский) · [English](#english) · [Español](#español) · [README](../README.md)
@@ -29,7 +35,7 @@
 
 Нужно: Linux (или WSL), Python 3.8+, пакеты `squashfs-tools` (с поддержкой LZO), `zipalign`, `apksigner`, для создания ключа подписи — JDK (`keytool`). На Debian/Ubuntu: `sudo apt install squashfs-tools zipalign apksigner default-jdk-headless`.
 
-1. Скачайте публичный `X11-16L-FINAL-r6g-public.apk` из [Releases](../../../releases) и [`tools/personalize.py`](../tools/personalize.py).
+1. Скачайте публичный `X11-16L-FINAL-r6g-public.apk` из [r6g](https://github.com/bulankonstantin-coder/voge-x11-firmware/releases/tag/r6g) и [`tools/personalize.py`](../tools/personalize.py).
 2. Соберите свой установщик (лучше `auto` — ключ создаётся случайно; заданный вручную ключ — 64 строчных шестнадцатеричных знака — виден в списке процессов):
 
    ```
@@ -81,7 +87,7 @@
 
 You need: Linux (or WSL), Python 3.8+, the packages `squashfs-tools` (with LZO), `zipalign`, `apksigner`, and a JDK (`keytool`) to create a signing key. On Debian/Ubuntu: `sudo apt install squashfs-tools zipalign apksigner default-jdk-headless`.
 
-1. Download the public `X11-16L-FINAL-r6g-public.apk` from [Releases](../../../releases) and [`tools/personalize.py`](../tools/personalize.py).
+1. Download the public `X11-16L-FINAL-r6g-public.apk` from [r6g](https://github.com/bulankonstantin-coder/voge-x11-firmware/releases/tag/r6g) and [`tools/personalize.py`](../tools/personalize.py).
 2. Build your own installer (better `auto`, a random key; a key you type yourself — 64 lowercase hex characters — is visible in the process list):
 
    ```
@@ -133,7 +139,7 @@ You need: Linux (or WSL), Python 3.8+, the packages `squashfs-tools` (with LZO),
 
 Necesitas: Linux (o WSL), Python 3.8+, los paquetes `squashfs-tools` (con LZO), `zipalign`, `apksigner` y un JDK (`keytool`) para crear una clave de firma. En Debian/Ubuntu: `sudo apt install squashfs-tools zipalign apksigner default-jdk-headless`.
 
-1. Descarga el `X11-16L-FINAL-r6g-public.apk` público de [Releases](../../../releases) y [`tools/personalize.py`](../tools/personalize.py).
+1. Descarga el `X11-16L-FINAL-r6g-public.apk` público de [r6g](https://github.com/bulankonstantin-coder/voge-x11-firmware/releases/tag/r6g) y [`tools/personalize.py`](../tools/personalize.py).
 2. Construye tu propio instalador (mejor `auto`, una clave aleatoria; una clave escrita a mano —64 caracteres hexadecimales en minúsculas— se ve en la lista de procesos):
 
    ```

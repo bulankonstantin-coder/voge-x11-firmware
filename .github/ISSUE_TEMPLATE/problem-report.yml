@@ -8,7 +8,13 @@ body:
         ## ⛔ ONLY the VOGE X11 · NOT X15 · ТОЛЬКО X11, НЕ X15 · SOLO X11, NO X15
         Reports are handled only for a **VOGE X11** dashboard with factory software 4.9 (HMI V4.9). If your version screen shows `X15` or another model, this firmware is not for your unit: please do not flash it.
 
-        **Privacy:** before posting, blur MAC addresses, serial numbers and network names in photos and logs if you do not want to show them.
+        **M1** — Bench only. Report which check stopped. Do not start a write to reproduce an error.
+        M1 только для стенда. Укажите, на какой проверке остановились. Не начинайте запись для повтора ошибки.
+        M1 solo para banco. Indica en qué comprobación se detuvo. No inicies la grabación para reproducir un error.
+
+        Hide serial numbers, addresses, network names and credentials in photos and logs.
+        Скройте серийные номера, адреса, имена сетей и пароли на фото и в журналах.
+        Oculta números de serie, direcciones, nombres de red y contraseñas en fotos y registros.
   - type: checkboxes
     id: confirm
     attributes:
@@ -20,7 +26,8 @@ body:
     id: firmware
     attributes:
       label: Firmware version · Версия прошивки · Versión del firmware
-      placeholder: r6g
+      description: M1 (MCU + OS, HMI 4.9, MCU v16) / r6g (OS)
+      placeholder: X11-16L-M1-MCU-OS-TEST-public.apk
     validations:
       required: true
   - type: textarea
@@ -35,11 +42,14 @@ body:
     attributes:
       label: Phone, Android version, Android Auto version, MOTO-HUB version · Телефон, версии Android, Android Auto и MOTO-HUB · Móvil y versiones de Android, Android Auto y MOTO-HUB
     validations:
-      required: true
+      required: false
   - type: textarea
     id: what
     attributes:
       label: What you did and what happened · Что делали и что получилось · Qué hiciste y qué pasó
-      description: Step by step, with the time. Attach photos or video of the dashboard screen and the MOTO-HUB log (Settings → Diagnostics → Application logs → Share). · По шагам, со временем. Приложите фото или видео экрана приборки и журнал MOTO-HUB. · Paso a paso, con la hora. Adjunta fotos o vídeo de la pantalla y el registro de MOTO-HUB.
+      description: |
+        For M1, give the version check result and installer message. A MOTO-HUB log is only useful for projection issues.
+        Для M1 укажите результат проверки версий и сообщение установщика. Журнал MOTO-HUB нужен только при сбое проекции.
+        Para M1 indica el resultado de la comprobación y el mensaje del instalador. El registro de MOTO-HUB solo sirve para problemas de proyección.
     validations:
       required: true
