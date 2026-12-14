@@ -1,0 +1,45 @@
+name: Report a problem · Сообщить о проблеме · Informar de un problema
+description: A problem with the VOGE X11 firmware (X11 only!) · Проблема с прошивкой VOGE X11 (только X11!) · Problema con el firmware VOGE X11 (¡solo X11!)
+title: "[problem] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## ⛔ ONLY the VOGE X11 · NOT X15 · ТОЛЬКО X11, НЕ X15 · SOLO X11, NO X15
+        Reports are handled only for a **VOGE X11** dashboard with factory software 4.9 (HMI V4.9). If your version screen shows `X15` or another model, this firmware is not for your unit: please do not flash it.
+
+        **Privacy:** before posting, blur MAC addresses, serial numbers and network names in photos and logs if you do not want to show them.
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation · Подтверждение · Confirmación
+      options:
+        - label: My dashboard is an X11 (the version screen shows X11 and HMI V4.9). It is NOT an X15. · Моя приборка X11 (на экране версий X11 и HMI V4.9), а не X15. · Mi cuadro es un X11 (la pantalla de versiones muestra X11 y HMI V4.9), no un X15.
+          required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware version · Версия прошивки · Versión del firmware
+      placeholder: r6g
+    validations:
+      required: true
+  - type: textarea
+    id: versions
+    attributes:
+      label: Version screen of the dashboard (HW / OS / HMI / MCU) · Экран версий приборки · Pantalla de versiones del cuadro
+      description: Type the four lines or attach a photo taken before flashing. · Впишите четыре строки или приложите фото, снятое до записи. · Escribe las cuatro líneas o adjunta una foto hecha antes de grabar.
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Phone, Android version, Android Auto version, MOTO-HUB version · Телефон, версии Android, Android Auto и MOTO-HUB · Móvil y versiones de Android, Android Auto y MOTO-HUB
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What you did and what happened · Что делали и что получилось · Qué hiciste y qué pasó
+      description: Step by step, with the time. Attach photos or video of the dashboard screen and the MOTO-HUB log (Settings → Diagnostics → Application logs → Share). · По шагам, со временем. Приложите фото или видео экрана приборки и журнал MOTO-HUB. · Paso a paso, con la hora. Adjunta fotos o vídeo de la pantalla y el registro de MOTO-HUB.
+    validations:
+      required: true
