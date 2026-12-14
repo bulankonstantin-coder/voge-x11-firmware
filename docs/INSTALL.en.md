@@ -11,7 +11,7 @@ Unofficial, experimental project; everything is at your own risk. Allow about 2 
 
 - Do everything with the motorcycle **parked** and the battery charged (if it has not been started for a long time, connect a maintenance charger). Never test anything while riding. Do not rely on MOTO-HUB as your only navigation.
 - You can go back to the factory firmware (section 10), but the **factory boot animation and logo are not restored**. Download the rollback file **before** you start.
-- **The rollback has been checked only as a package and has not been run on a real dashboard; the emergency exit with four quick ignition cycles is also not confirmed on hardware with this build.** Start only if you are prepared for the possibility that the dashboard may need to be recovered by flashing again or by an official service.
+- **The rollback has been checked only as a package and has not been verified on a real dashboard (there is no confirmation of it being run on hardware); the emergency exit with four quick ignition cycles is also not confirmed on hardware with this build.** Start only if you are prepared for the possibility that the dashboard may need to be recovered by flashing again or by an official service.
 - If anything does not match this guide — **stop**: take a photo, do not repeat steps "to see if it works", and describe the situation in Issues (section 12).
 - r6g has not been fully verified on a real dashboard — see "Known issues" in the [README](../README.md#known-issues-and-what-is-not-verified).
 
@@ -158,7 +158,7 @@ Take photos in good light, the whole screen, no glare. Never test while riding. 
 3. On the dashboard with our firmware: **↑** → the **"Firmware"** tab → wait 5 seconds without pressing anything (on a remote with ENT, press ENT) until the status is **CONNECTED**. Another way: the **"Reset"** tab (countdown "EXIT IN 10 s"; during the first minute after switching on it says "PLEASE WAIT") → the dashboard returns to the factory screen → "Account". If the ↑ menu does not open, use four quick ignition cycles (below).
 4. Flash as in section 6 (SYSTEM → OS row → upload icon → "Ok" on the dashboard → up to 15 minutes). In the rollback app choose the file it offers (it is named `GEMINI_PACK.BIN` there).
 
-The rollback restores the factory system and interface partitions. **It does not restore the boot animation and logo**: the factory animation will not come back; according to the code this does not affect operation (not verified on a motorcycle). **The rollback itself has been checked as a package but has not been run on a real dashboard.**
+The rollback restores the factory system and interface partitions. **It does not restore the boot animation and logo**: the factory animation will not come back; according to the code this does not affect operation (not verified on a motorcycle). **The rollback itself has been checked as a package but has not been verified on a real dashboard.**
 
 ### Emergency exit: the dashboard screen does not respond
 

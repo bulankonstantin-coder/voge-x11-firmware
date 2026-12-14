@@ -78,7 +78,7 @@
 
 ### Откат
 
-Файл `X11-49-Stock-ROLLBACK.apk` возвращает заводские разделы системы и интерфейса (не возвращает заводскую анимацию и логотип загрузки). Порядок — в [docs/INSTALL.ru.md](docs/INSTALL.ru.md#10-откат-и-аварийный-выход). Скачайте его **до** начала. **Пакет отката проверен как пакет (состав, контрольные суммы), но на реальной приборке не запускался.**
+Файл `X11-49-Stock-ROLLBACK.apk` возвращает заводские разделы системы и интерфейса (не возвращает заводскую анимацию и логотип загрузки). Порядок — в [docs/INSTALL.ru.md](docs/INSTALL.ru.md#10-откат-и-аварийный-выход). Скачайте его **до** начала. **Пакет отката проверен как пакет (состав, контрольные суммы), но на реальной приборке не проверялся: подтверждений его запуска на железе нет.**
 
 ### Известные проблемы и что не проверено
 
@@ -167,7 +167,7 @@ Full step-by-step guide: [docs/INSTALL.en.md](docs/INSTALL.en.md). Read all of i
 
 ### Rollback
 
-`X11-49-Stock-ROLLBACK.apk` restores the factory system and interface partitions (it does not bring back the factory boot animation and logo). Steps: [docs/INSTALL.en.md](docs/INSTALL.en.md#10-rollback-and-emergency-exit). Download it **before** you start. **The rollback package has been checked as a package (contents, checksums) but has not been run on a real dashboard.**
+`X11-49-Stock-ROLLBACK.apk` restores the factory system and interface partitions (it does not bring back the factory boot animation and logo). Steps: [docs/INSTALL.en.md](docs/INSTALL.en.md#10-rollback-and-emergency-exit). Download it **before** you start. **The rollback package has been checked as a package (contents, checksums) but has not been verified on a real dashboard: there is no confirmation of it being run on hardware.**
 
 ### Known issues and what is not verified
 
@@ -256,7 +256,7 @@ Guía completa paso a paso: [docs/INSTALL.es.md](docs/INSTALL.es.md). Léela ent
 
 ### Restauración
 
-`X11-49-Stock-ROLLBACK.apk` devuelve las particiones de fábrica del sistema y de la interfaz (no devuelve la animación ni el logo de arranque de fábrica). Pasos: [docs/INSTALL.es.md](docs/INSTALL.es.md#10-restauración-y-salida-de-emergencia). Descárgalo **antes** de empezar. **El paquete de restauración se ha comprobado como paquete (contenido, sumas de comprobación), pero no se ha ejecutado en un cuadro real.**
+`X11-49-Stock-ROLLBACK.apk` devuelve las particiones de fábrica del sistema y de la interfaz (no devuelve la animación ni el logo de arranque de fábrica). Pasos: [docs/INSTALL.es.md](docs/INSTALL.es.md#10-restauración-y-salida-de-emergencia). Descárgalo **antes** de empezar. **El paquete de restauración se ha comprobado como paquete (contenido, sumas de comprobación), pero no se ha verificado en un cuadro real: no hay confirmación de que se haya ejecutado en el cuadro.**
 
 ### Problemas conocidos y qué no está comprobado
 

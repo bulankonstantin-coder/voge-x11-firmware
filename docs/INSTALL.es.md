@@ -11,7 +11,7 @@ Proyecto experimental no oficial; todo bajo tu propia responsabilidad. La primer
 
 - Haz todo con la moto **parada** y la batería cargada (si lleva tiempo sin arrancar, conecta un cargador de mantenimiento). No pruebes nada circulando. No uses MOTO-HUB como tu única navegación.
 - Se puede volver al firmware de fábrica (sección 10), pero **la animación y el logo de arranque de fábrica no se restauran**. Descarga el archivo de restauración **antes** de empezar.
-- **La restauración se ha comprobado solo como paquete y no se ha ejecutado en un cuadro real; la salida de emergencia con cuatro encendidos rápidos tampoco está confirmada en el cuadro real con esta versión.** Empieza solo si estás preparado para tener que recuperar el cuadro grabando de nuevo o acudiendo a un servicio oficial.
+- **La restauración se ha comprobado solo como paquete y no se ha verificado en un cuadro real (no hay confirmación de que se haya ejecutado en el cuadro); la salida de emergencia con cuatro encendidos rápidos tampoco está confirmada en el cuadro real con esta versión.** Empieza solo si estás preparado para tener que recuperar el cuadro grabando de nuevo o acudiendo a un servicio oficial.
 - Si algo no coincide con esta guía, **para**: haz una foto, no repitas pasos «a ver si funciona» y describe la situación en Issues (sección 12).
 - r6g no está comprobada del todo en un cuadro real: mira «Problemas conocidos» en el [README](../README.md#problemas-conocidos-y-qué-no-está-comprobado).
 
@@ -158,7 +158,7 @@ Haz las fotos con buena luz, la pantalla entera y sin reflejos. Nunca pruebes ci
 3. En el cuadro con nuestro firmware: **↑** → pestaña **«Firmware»**: espera 5 segundos sin pulsar nada (en un mando con ENT, pulsa ENT) hasta que el estado ponga **CONECTADO**. Otra vía: pestaña **«Restablecer»** (cuenta atrás «SALIDA EN 10 s»; durante el primer minuto tras dar contacto pone «ESPERA») → el cuadro vuelve a la pantalla de fábrica → «Account». Si el menú ↑ no se abre, usa los cuatro encendidos rápidos (abajo).
 4. Graba igual que en la sección 6 (SYSTEM → fila OS → icono de subida → «Ok» en el cuadro → hasta 15 minutos). En la app de restauración elige el archivo que ofrece (allí se llama `GEMINI_PACK.BIN`).
 
-La restauración devuelve las particiones de fábrica del sistema y de la interfaz. **No restaura la animación ni el logo de arranque**: la animación de fábrica no volverá; según el código esto no afecta al funcionamiento (no está comprobado en una moto). **La restauración en sí se ha comprobado como paquete, pero no se ha ejecutado en un cuadro real.**
+La restauración devuelve las particiones de fábrica del sistema y de la interfaz. **No restaura la animación ni el logo de arranque**: la animación de fábrica no volverá; según el código esto no afecta al funcionamiento (no está comprobado en una moto). **La restauración en sí se ha comprobado como paquete, pero no se ha verificado en un cuadro real.**
 
 ### Salida de emergencia: la pantalla del cuadro no responde
 
