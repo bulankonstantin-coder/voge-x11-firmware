@@ -12,13 +12,13 @@
 
 Неофициальный экспериментальный проект: не связан с VOGE, Loncin и производителем приборки; использование на ваш риск, без гарантий. · Unofficial experimental project: not affiliated with VOGE, Loncin or the dashboard manufacturer; use at your own risk, no warranty. · Proyecto experimental no oficial: sin relación con VOGE, Loncin ni el fabricante del cuadro; úsalo bajo tu responsabilidad, sin garantía.
 
-[Русский](#русский) · [English](#english) · [Español](#español) · Установка · Install · Instalación: [RU](docs/INSTALL.ru.md) · [EN](docs/INSTALL.en.md) · [ES](docs/INSTALL.es.md) · [NOTICE](NOTICE.md)
+[Русский](#русский) · [English](#english) · [Español](#español) · Установка · Install · Instalación: [RU](docs/INSTALL.ru.md) · [EN](docs/INSTALL.en.md) · [ES](docs/INSTALL.es.md) · Ключи · Keys · Claves: [docs/KEYS.md](docs/KEYS.md) · [NOTICE](NOTICE.md)
 
 ---
 
 ## Русский
 
-**Состояние.** Описание опубликовано. Файлы прошивки r6g (APK) выкладываются в [Releases](../../releases) после финальной сверки; пока там пусто — скачивать нечего, и ставить нечего.
+**Состояние.** Выпуск r6g (предварительный, экспериментальный) выложен в [Releases](../../releases): APK прошивки, файл отката и `SHA256SUMS.txt`. **В публичной сборке нет ключа диагностики и служебных ключей автора**: служба диагностики выключена; свой ключ можно подставить инструментом [`tools/personalize.py`](tools/personalize.py) (см. [docs/KEYS.md](docs/KEYS.md)). Перед записью прочитайте инструкцию целиком.
 
 ### Что это
 
@@ -63,7 +63,7 @@
 
 ### Скачать
 
-[Releases](../../releases): APK прошивки `X11-16L-FINAL-r6g-lamps.apk` (приложение «X11 16L · r6g Лампы и шкала», вверху оранжевая плашка «X11» и чёрная полоса «ТОЛЬКО X11 · НЕ ДЛЯ X15», внизу «ПРОШИВКА r6g») и файл отката на заводскую. Сверяйте SHA-256 с `SHA256SUMS.txt`. Если цвет, надпись или модель не совпадают — **ничего не записывайте**.
+[Releases](../../releases): APK прошивки `X11-16L-FINAL-r6g-public.apk` (приложение «X11 16L · r6g Лампы и шкала», вверху оранжевая плашка «X11» и чёрная полоса «ТОЛЬКО X11 · НЕ ДЛЯ X15», внизу «ПРОШИВКА r6g») и файл отката на заводскую. Это **публичная сборка**: ключа диагностики автора в ней нет ([docs/KEYS.md](docs/KEYS.md)). Сверяйте SHA-256 с `SHA256SUMS.txt`. Если цвет, надпись или модель не совпадают — **ничего не записывайте**.
 
 ### Установка (кратко)
 
@@ -83,6 +83,7 @@
 ### Известные проблемы и что не проверено
 
 - Прошивка **экспериментальная**. По фото и журналам на двух приборках X11 (автора и друга; сборки r6c–r6f, а r6g запускалась на приборке автора 13.12) подтверждены: запись и запуск, борта вокруг Android Auto, сеть приборки, подсказка на странице «вниз», сеанс Android Auto через MOTO-HUB. Три последние правки r6g (шкала затенена на всю ширину, ABS/TCS мигают, лампы в два ряда) на железе отдельно не подтверждены — проверены на стенде.
+- **Публичная сборка отличается от запускавшейся у автора ровно тремя файлами ключей и одним комментарием в скрипте `field/wifi-bb`** (вместо ключей — заглушки, см. [docs/KEYS.md](docs/KEYS.md); в комментарии пример имени сети). Именно эта сборка на реальной приборке не запускалась: проверена на сервере (загрузка образа под настоящим `init` в лаборатории и изолированный запуск настоящей программы диагностики: с заглушкой она завершается, с вашим ключом отвечает).
 - **Не проверено на реальной приборке с этой сборкой:** откат на заводскую прошивку; вкладка «Сброс» и четыре быстрых включения (в одной из ранних попыток на другой сборке они не сработали — вероятно, из-за включения дольше 45 секунд); распознавание языка приборки и вид английских и испанских текстов; трёхзначная скорость, плашки ENDURO и DYNAMIC, поворотники и аварийка, запас хода на ходу; другие экземпляры и ревизии приборок.
 - **Меню по «вверх» может не открываться.** На первом заезде r6f оно не открылось (причина уточняется). Запасной путь, если меню не открывается, — четыре быстрых включения зажигания (каждое короче 45 секунд).
 - **При выходе левой кнопкой на приборы поток Android Auto останавливается**; «вниз» возвращает его, и MOTO-HUB переподключает картинку.
@@ -93,7 +94,7 @@
 ### Безопасность и приватность
 
 - **Сеть приборки раздаётся при включённом зажигании** с заводским паролем `88888888`, одинаковым у всех VOGE: любой, кто рядом с мотоциклом и знает пароль, может подключиться к сети приборки.
-- На приборке работает служба диагностики «только чтение» (порт 8877 в сети самой приборки); ключ доступа к ней лежит **внутри образа прошивки**, поэтому считайте диагностику открытой для всех, кто подключён к сети приборки.
+- Служба диагностики «только чтение» (порт 8877 в сети самой приборки) **в публичной сборке выключена**: ключа доступа в образе нет, служба при запуске завершается, порт не открывается. Включить её со своим ключом можно инструментом `tools/personalize.py` — читайте [docs/KEYS.md](docs/KEYS.md): после этого её сможет читать любой, кто знает ваш ключ и подключён к сети приборки.
 - Журналы и фото для отчётов могут содержать MAC-адреса, имена сетей, серийные номера — перед публикацией в Issues замажьте лишнее.
 - Не нажимайте ничего «наугад» во время записи; при ошибке не повторяйте запись вслепую (раздел «Если что-то пошло не так» в инструкции).
 
@@ -107,7 +108,7 @@
 
 ## English
 
-**Status.** The description is published. The firmware files for r6g (APK) are added to [Releases](../../releases) after the final check; until then there is nothing to download and nothing to install.
+**Status.** The r6g release (pre-release, experimental) is in [Releases](../../releases): the firmware APK, the rollback file and `SHA256SUMS.txt`. **The public build contains no diagnostics key and none of the author's service keys**: the diagnostics service is off; you can put in your own key with [`tools/personalize.py`](tools/personalize.py) (see [docs/KEYS.md](docs/KEYS.md)). Read the guide in full before flashing.
 
 ### What it is
 
@@ -152,7 +153,7 @@ Unofficial, experimental interface firmware for the **VOGE X11** TFT dashboard (
 
 ### Download
 
-[Releases](../../releases): the firmware APK `X11-16L-FINAL-r6g-lamps.apk` (app "X11 16L · r6g Лампы и шкала": orange "X11" plate and a black bar "ТОЛЬКО X11 · НЕ ДЛЯ X15" ("X11 ONLY · NOT FOR X15") at the top, "ПРОШИВКА r6g" ("FIRMWARE r6g") at the bottom) and the factory rollback file. Compare the SHA-256 with `SHA256SUMS.txt`. If the colour, the text or the model do not match — **flash nothing**.
+[Releases](../../releases): the firmware APK `X11-16L-FINAL-r6g-public.apk` (app "X11 16L · r6g Лампы и шкала": orange "X11" plate and a black bar "ТОЛЬКО X11 · НЕ ДЛЯ X15" ("X11 ONLY · NOT FOR X15") at the top, "ПРОШИВКА r6g" ("FIRMWARE r6g") at the bottom) and the factory rollback file. This is the **public build**: it has no diagnostics key of the author ([docs/KEYS.md](docs/KEYS.md)). Compare the SHA-256 with `SHA256SUMS.txt`. If the colour, the text or the model do not match — **flash nothing**.
 
 ### Install (short)
 
@@ -172,6 +173,7 @@ Full step-by-step guide: [docs/INSTALL.en.md](docs/INSTALL.en.md). Read all of i
 ### Known issues and what is not verified
 
 - The firmware is **experimental**. Confirmed from photos and logs on two real X11 dashboards (the author's and a friend's; builds r6c–r6f, and r6g was run on the author's dashboard on 13 Dec): flashing and start-up, the bands around Android Auto, the dashboard network, the ↓ page hint, and an Android Auto session through MOTO-HUB. The three latest r6g changes (scale shaded across the full width, blinking ABS/TCS, lamps in two rows) are not separately confirmed on hardware — they were verified on a test bench.
+- **The public build differs from the one the author ran only in three key files and one comment in the `field/wifi-bb` script** (placeholders instead of the keys, see [docs/KEYS.md](docs/KEYS.md); the comment holds an example network name). This exact build has not been run on a real dashboard: it was checked on a server (the image booted under the real `init` in a lab, and the real diagnostics program ran in an isolated environment: with the placeholder it exits, with your key it answers).
 - **Not verified on a real dashboard with this build:** the rollback to the factory firmware; the Reset tab and the four quick ignition cycles (in one early attempt on another build they did not work — probably because one ignition lasted longer than 45 seconds); recognition of the dashboard language and how the English and Spanish texts look; three-digit speed, the ENDURO and DYNAMIC plates, turn signals and hazards, range while riding; other units and hardware revisions.
 - **The ↑ menu may not open.** It did not open on the first ride with r6f (the cause is being investigated). If the menu does not open, the fallback is four quick ignition cycles (each shorter than 45 seconds).
 - **Leaving to the gauges with the left button stops the Android Auto stream**; ↓ brings it back and MOTO-HUB reconnects the picture.
@@ -182,7 +184,7 @@ Full step-by-step guide: [docs/INSTALL.en.md](docs/INSTALL.en.md). Read all of i
 ### Security and privacy
 
 - **The dashboard network is broadcast while the ignition is on**, with the factory password `88888888`, the same on every VOGE: anyone near the motorcycle who knows the password can join the dashboard's network.
-- A read-only diagnostics service runs on the dashboard (port 8877 on the dashboard's own network); its access key is **inside the firmware image**, so treat diagnostics as open to anyone connected to the dashboard's network.
+- The read-only diagnostics service (port 8877 on the dashboard's own network) is **off in the public build**: there is no access key in the image, the service exits at start and the port is never opened. You can turn it on with your own key using `tools/personalize.py` — read [docs/KEYS.md](docs/KEYS.md): once on, anyone who knows your key and is connected to the dashboard's network can read it.
 - Logs and photos for reports may contain MAC addresses, network names and serial numbers — blur them before posting to Issues.
 - Do not press things "at random" during flashing; if an error appears, do not repeat the flashing blindly (see "If something goes wrong" in the guide).
 
@@ -196,7 +198,7 @@ Legal notes and third-party components: [NOTICE.md](NOTICE.md).
 
 ## Español
 
-**Estado.** La descripción está publicada. Los archivos del firmware r6g (APK) se añaden a [Releases](../../releases) tras la comprobación final; hasta entonces no hay nada que descargar ni que instalar.
+**Estado.** La versión r6g (preliminar, experimental) está en [Releases](../../releases): el APK del firmware, el archivo de restauración y `SHA256SUMS.txt`. **La compilación pública no lleva clave de diagnóstico ni ninguna clave de servicio del autor**: el servicio de diagnóstico está apagado; puedes poner tu propia clave con [`tools/personalize.py`](tools/personalize.py) (ver [docs/KEYS.md](docs/KEYS.md)). Lee la guía entera antes de grabar.
 
 ### Qué es
 
@@ -241,7 +243,7 @@ Un firmware de interfaz no oficial y experimental para el cuadro TFT **VOGE X11*
 
 ### Descarga
 
-[Releases](../../releases): el APK del firmware `X11-16L-FINAL-r6g-lamps.apk` (app «X11 16L · r6g Лампы и шкала»: arriba una placa naranja «X11» y una banda negra «ТОЛЬКО X11 · НЕ ДЛЯ X15» («solo X11, no para X15»); abajo «ПРОШИВКА r6g» («firmware r6g»)) y el archivo de restauración de fábrica. Compara el SHA-256 con `SHA256SUMS.txt`. Si el color, el texto o el modelo no coinciden: **no grabes nada**.
+[Releases](../../releases): el APK del firmware `X11-16L-FINAL-r6g-public.apk` (app «X11 16L · r6g Лампы и шкала»: arriba una placa naranja «X11» y una banda negra «ТОЛЬКО X11 · НЕ ДЛЯ X15» («solo X11, no para X15»); abajo «ПРОШИВКА r6g» («firmware r6g»)) y el archivo de restauración de fábrica. Es la **compilación pública**: no lleva la clave de diagnóstico del autor ([docs/KEYS.md](docs/KEYS.md)). Compara el SHA-256 con `SHA256SUMS.txt`. Si el color, el texto o el modelo no coinciden: **no grabes nada**.
 
 ### Instalación (resumen)
 
@@ -261,6 +263,7 @@ Guía completa paso a paso: [docs/INSTALL.es.md](docs/INSTALL.es.md). Léela ent
 ### Problemas conocidos y qué no está comprobado
 
 - El firmware es **experimental**. Confirmado con fotos y registros en dos cuadros X11 reales (el del autor y el de un amigo; versiones r6c–r6f, y r6g se ejecutó en el cuadro del autor el 13 de diciembre): grabación y arranque, las bandas alrededor de Android Auto, la red del cuadro, la ayuda de la página ↓ y una sesión de Android Auto con MOTO-HUB. Los tres últimos cambios de r6g (escala sombreada en todo el ancho, ABS/TCS parpadeando, testigos en dos filas) no están confirmados por separado en el cuadro real: se comprobaron en un banco de pruebas.
+- **La compilación pública se diferencia de la que usó el autor solo en tres archivos de claves y un comentario en el script `field/wifi-bb`** (texto de sustitución en lugar de las claves, ver [docs/KEYS.md](docs/KEYS.md); el comentario contiene un ejemplo de nombre de red). Esta compilación concreta no se ha ejecutado en un cuadro real: se comprobó en un servidor (la imagen arrancó bajo el `init` real en un laboratorio y el programa de diagnóstico real se ejecutó en un entorno aislado: con el texto de sustitución termina, con tu clave responde).
 - **Sin comprobar en un cuadro real con esta versión:** la restauración al firmware de fábrica; la pestaña Restablecer y los cuatro encendidos rápidos (en un intento temprano con otra versión no funcionaron, probablemente porque un encendido duró más de 45 segundos); el reconocimiento del idioma del cuadro y el aspecto de los textos en inglés y español; velocidad de tres cifras, las placas ENDURO y DYNAMIC, intermitentes y luces de emergencia, autonomía en marcha; otras unidades y revisiones de hardware.
 - **El menú ↑ puede no abrirse.** En la primera salida con r6f no se abrió (se está investigando la causa). Si el menú no se abre, la alternativa son cuatro encendidos rápidos (cada uno de menos de 45 segundos).
 - **Al salir a los relojes con el botón izquierdo se detiene la transmisión de Android Auto**; ↓ la recupera y MOTO-HUB reconecta la imagen.
@@ -271,7 +274,7 @@ Guía completa paso a paso: [docs/INSTALL.es.md](docs/INSTALL.es.md). Léela ent
 ### Seguridad y privacidad
 
 - **La red del cuadro se emite mientras el contacto está puesto**, con la contraseña de fábrica `88888888`, igual en todas las VOGE: cualquiera cerca de la moto que la conozca puede conectarse a la red del cuadro.
-- En el cuadro funciona un servicio de diagnóstico de solo lectura (puerto 8877 en la propia red del cuadro); su clave de acceso está **dentro de la imagen del firmware**, así que considera el diagnóstico abierto a cualquiera conectado a la red del cuadro.
+- El servicio de diagnóstico de solo lectura (puerto 8877 en la propia red del cuadro) está **apagado en la compilación pública**: no hay clave de acceso en la imagen, el servicio termina al arrancar y el puerto nunca se abre. Puedes activarlo con tu propia clave usando `tools/personalize.py` — lee [docs/KEYS.md](docs/KEYS.md): una vez activo, lo puede leer cualquiera que conozca tu clave y esté conectado a la red del cuadro.
 - Los registros y fotos para informes pueden contener direcciones MAC, nombres de red y números de serie: tápalos antes de publicarlos en Issues.
 - No pulses cosas «a ver qué pasa» durante la grabación; si aparece un error, no repitas la grabación a ciegas (ver «Si algo sale mal» en la guía).
 

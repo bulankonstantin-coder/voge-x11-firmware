@@ -13,7 +13,7 @@ Unofficial, experimental project; everything is at your own risk. Allow about 2 
 - You can go back to the factory firmware (section 10), but the **factory boot animation and logo are not restored**. Download the rollback file **before** you start.
 - **The rollback has been checked only as a package and has not been verified on a real dashboard (there is no confirmation of it being run on hardware); the emergency exit with four quick ignition cycles is also not confirmed on hardware with this build.** Start only if you are prepared for the possibility that the dashboard may need to be recovered by flashing again or by an official service.
 - If anything does not match this guide — **stop**: take a photo, do not repeat steps "to see if it works", and describe the situation in Issues (section 12).
-- r6g has not been fully verified on a real dashboard — see "Known issues" in the [README](../README.md#known-issues-and-what-is-not-verified).
+- r6g has not been fully verified on a real dashboard — see "Known issues" in the [README](../README.md#known-issues-and-what-is-not-verified). This exact public build has not been run on a real dashboard: it differs from the r6g the author ran only in three key files and one comment in the `field/wifi-bb` script ([KEYS.md](KEYS.md)).
 
 ## 1. What you need
 
@@ -26,11 +26,11 @@ Unofficial, experimental project; everything is at your own risk. Allow about 2 
 
 | File | What it is |
 | --- | --- |
-| `X11-16L-FINAL-r6g-lamps.apk` (75.8 MB) | the app that writes the r6g firmware to the dashboard (the "installer") |
+| `X11-16L-FINAL-r6g-public.apk` (75.8 MB) | the app that writes the r6g firmware to the dashboard (the "installer") |
 | `X11-49-Stock-ROLLBACK.apk` (76.6 MB) | rollback to the factory firmware. Download it now, even if you never use it |
 | `voge900-MOTOHUB-1.0.3.apk` (66.9 MB) | MOTO-HUB: connects the phone to the dashboard and shows Android Auto on its screen. [Release page on GitHub](https://github.com/vuzasyanin/voge900-MOTOHUB/releases/tag/1.0.3) (download the `.apk` under Assets, not the source code) |
 
-The first two files are in this repository's [Releases](../../../releases) (they appear after the final check). Checksums are in section 13 and in `SHA256SUMS.txt`.
+The first two files are in this repository's [Releases](../../../releases). Checksums are in section 13 and in `SHA256SUMS.txt`.
 
 ## 3. Check your dashboard (stop conditions)
 
@@ -98,6 +98,7 @@ If our firmware is already on the dashboard, it does not look for the phone's ho
 - The dashboard now **always** broadcasts its own network `VOGE-5G-xxxx` (password `88888888`) while the ignition is on. **Turn off the phone's hotspot** — it is no longer needed.
 - Quick check: switch the ignition off for a minute, switch it on, touch nothing, and after 15–20 seconds (a guideline: the exact time has not been measured on a real dashboard) look for Wi-Fi networks on the phone: `VOGE-5G-xxxx` must appear.
 - **Security.** The factory password is the same on every VOGE: while the ignition is on, anyone near the motorcycle who knows it can join the dashboard's network.
+- **Diagnostics.** The diagnostics service (port 8877) is off in the public build: there is no key in the image. How to turn it on with your own key (optional) is in [KEYS.md](KEYS.md).
 - **Language.** The new texts (↑ menu, side bands, ↓ page, range label) follow the language in the dashboard's own settings: Russian → Russian, Spanish → Spanish, anything else → English (language recognition has not been verified on a real dashboard yet). Change the language in the dashboard's original settings; nothing needs to be flashed again.
 
 ## 8. MOTO-HUB: Android Auto on the dashboard
@@ -153,7 +154,7 @@ Take photos in good light, the whole screen, no glare. Never test while riding. 
 
 ### Rollback to the factory firmware
 
-1. Install `X11-49-Stock-ROLLBACK.apk`. It replaces the r6g app (same app, same signature). Its name is "X11 · ОТКАТ на заводскую" ("rollback to factory") with a red plate "ОТКАТ НА ЗАВОДСКУЮ" at the bottom.
+1. Install `X11-49-Stock-ROLLBACK.apk`. It replaces the r6g app of the public build (same app, same signature). If you installed **your own** installer ([KEYS.md](KEYS.md)), its signature differs: uninstall it from the phone first. Its name is "X11 · ОТКАТ на заводскую" ("rollback to factory") with a red plate "ОТКАТ НА ЗАВОДСКУЮ" at the bottom.
 2. Create the hotspot `VOGE-xxxx` again (section 5).
 3. On the dashboard with our firmware: **↑** → the **"Firmware"** tab → wait 5 seconds without pressing anything (on a remote with ENT, press ENT) until the status is **CONNECTED**. Another way: the **"Reset"** tab (countdown "EXIT IN 10 s"; during the first minute after switching on it says "PLEASE WAIT") → the dashboard returns to the factory screen → "Account". If the ↑ menu does not open, use four quick ignition cycles (below).
 4. Flash as in section 6 (SYSTEM → OS row → upload icon → "Ok" on the dashboard → up to 15 minutes). In the rollback app choose the file it offers (it is named `GEMINI_PACK.BIN` there).
@@ -187,8 +188,8 @@ Compare your file with this table (an app such as "Hash Droid" on the phone, or 
 
 | File | Size, bytes | SHA-256 |
 | --- | ---: | --- |
-| `X11-16L-FINAL-r6g-lamps.apk` | 75,751,458 | `c23f8e9b89bd9872aae1847e248090064d71bb4353f0277b5b2884b7bed12897` |
+| `X11-16L-FINAL-r6g-public.apk` | 75,751,458 | `f7fb198eb878d093541eaa3fb691a9c123835d4ed568fd1fa4a7c477ad57d6b4` |
 | `X11-49-Stock-ROLLBACK.apk` | 76,570,644 | `a60d307dac6250d9bceb1bb928d16fcac0f8b108e5c01c3fa3aebebcb58e8b1d` |
 | `voge900-MOTOHUB-1.0.3.apk` (someone else's project) | 66,869,596 | `f9cd6827bf17fe0b1f12a927e6b9da52076d3413777cea648237d530fb456db5` |
 
-The image inside the firmware APK (`GEMINI_PACK_16L_FINAL_R6G.BIN`): 78,865,408 bytes, SHA-256 `ac095903478850106ca941b64a3bd74025f69178d4ffbfbbb643363d1ff9be50`.
+The image inside the firmware APK (`GEMINI_PACK_16L_FINAL_R6G.BIN`): 78,865,408 bytes, SHA-256 `884896900f761e5360f8a0d5726a23d28c8a4a4f42a3a1572ee5db9b7649d9b8`.

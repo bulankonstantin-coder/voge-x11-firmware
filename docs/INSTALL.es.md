@@ -13,7 +13,7 @@ Proyecto experimental no oficial; todo bajo tu propia responsabilidad. La primer
 - Se puede volver al firmware de fábrica (sección 10), pero **la animación y el logo de arranque de fábrica no se restauran**. Descarga el archivo de restauración **antes** de empezar.
 - **La restauración se ha comprobado solo como paquete y no se ha verificado en un cuadro real (no hay confirmación de que se haya ejecutado en el cuadro); la salida de emergencia con cuatro encendidos rápidos tampoco está confirmada en el cuadro real con esta versión.** Empieza solo si estás preparado para tener que recuperar el cuadro grabando de nuevo o acudiendo a un servicio oficial.
 - Si algo no coincide con esta guía, **para**: haz una foto, no repitas pasos «a ver si funciona» y describe la situación en Issues (sección 12).
-- r6g no está comprobada del todo en un cuadro real: mira «Problemas conocidos» en el [README](../README.md#problemas-conocidos-y-qué-no-está-comprobado).
+- r6g no está comprobada del todo en un cuadro real: mira «Problemas conocidos» en el [README](../README.md#problemas-conocidos-y-qué-no-está-comprobado). Esta compilación pública concreta no se ha ejecutado en un cuadro real: se diferencia de la r6g que usó el autor solo en tres archivos de claves y un comentario en el script `field/wifi-bb` ([KEYS.md](KEYS.md)).
 
 ## 1. Qué necesitas
 
@@ -26,11 +26,11 @@ Proyecto experimental no oficial; todo bajo tu propia responsabilidad. La primer
 
 | Archivo | Para qué sirve |
 | --- | --- |
-| `X11-16L-FINAL-r6g-lamps.apk` (75,8 MB) | la app que graba el firmware r6g en el cuadro (el «instalador») |
+| `X11-16L-FINAL-r6g-public.apk` (75,8 MB) | la app que graba el firmware r6g en el cuadro (el «instalador») |
 | `X11-49-Stock-ROLLBACK.apk` (76,6 MB) | restauración al firmware de fábrica. Descárgalo ya, aunque no lo uses |
 | `voge900-MOTOHUB-1.0.3.apk` (66,9 MB) | MOTO-HUB: conecta el móvil al cuadro y muestra Android Auto en su pantalla. [Página de la versión en GitHub](https://github.com/vuzasyanin/voge900-MOTOHUB/releases/tag/1.0.3) (descarga el `.apk` de «Assets», no el código fuente) |
 
-Los dos primeros archivos estarán en [Releases](../../../releases) de este repositorio (aparecen tras la comprobación final). Las sumas de comprobación están en la sección 13 y en `SHA256SUMS.txt`.
+Los dos primeros archivos están en [Releases](../../../releases) de este repositorio. Las sumas de comprobación están en la sección 13 y en `SHA256SUMS.txt`.
 
 ## 3. Comprueba tu cuadro (condiciones de parada)
 
@@ -98,6 +98,7 @@ Si el cuadro ya tiene nuestro firmware, no busca por sí solo el punto de acceso
 - El cuadro emite ahora **siempre**, con el contacto puesto, su propia red `VOGE-5G-xxxx` (contraseña `88888888`). **Apaga el punto de acceso del móvil**: ya no hace falta.
 - Comprobación rápida: apaga el contacto 1 minuto, enciende y, sin pulsar nada, a los 15–20 segundos (es orientativo: el tiempo exacto no se ha medido en un cuadro real) busca redes Wi-Fi en el móvil: tiene que aparecer `VOGE-5G-xxxx`.
 - **Seguridad.** La contraseña de fábrica es igual en todas las VOGE: con el contacto puesto, quien esté cerca de la moto y la conozca puede conectarse a la red del cuadro.
+- **Diagnóstico.** El servicio de diagnóstico (puerto 8877) está apagado en la compilación pública: no hay clave en la imagen. Cómo activarlo con tu propia clave (opcional) está en [KEYS.md](KEYS.md).
 - **Idioma.** Los textos nuevos (menú ↑, bandas laterales, página ↓ y etiqueta de autonomía) siguen el idioma de los ajustes del propio cuadro: ruso → ruso, español → español, cualquier otro → inglés (el reconocimiento del idioma aún no se ha comprobado en un cuadro real). El idioma se cambia en los ajustes originales del cuadro; no hay que grabar nada de nuevo.
 
 ## 8. MOTO-HUB: Android Auto en la pantalla del cuadro
@@ -153,7 +154,7 @@ Haz las fotos con buena luz, la pantalla entera y sin reflejos. Nunca pruebes ci
 
 ### Restauración al firmware de fábrica
 
-1. Instala `X11-49-Stock-ROLLBACK.apk`. Sustituye a la app r6g (es la misma app con la misma firma). Nombre: «X11 · ОТКАТ на заводскую» («restauración de fábrica»), con una placa roja «ОТКАТ НА ЗАВОДСКУЮ» abajo.
+1. Instala `X11-49-Stock-ROLLBACK.apk`. Sustituye a la app r6g de la compilación pública (es la misma app con la misma firma). Si instalaste **tu propio** instalador ([KEYS.md](KEYS.md)), su firma es distinta: desinstálalo primero del móvil. Nombre: «X11 · ОТКАТ на заводскую» («restauración de fábrica»), con una placa roja «ОТКАТ НА ЗАВОДСКУЮ» abajo.
 2. Vuelve a crear el punto de acceso `VOGE-xxxx` (sección 5).
 3. En el cuadro con nuestro firmware: **↑** → pestaña **«Firmware»**: espera 5 segundos sin pulsar nada (en un mando con ENT, pulsa ENT) hasta que el estado ponga **CONECTADO**. Otra vía: pestaña **«Restablecer»** (cuenta atrás «SALIDA EN 10 s»; durante el primer minuto tras dar contacto pone «ESPERA») → el cuadro vuelve a la pantalla de fábrica → «Account». Si el menú ↑ no se abre, usa los cuatro encendidos rápidos (abajo).
 4. Graba igual que en la sección 6 (SYSTEM → fila OS → icono de subida → «Ok» en el cuadro → hasta 15 minutos). En la app de restauración elige el archivo que ofrece (allí se llama `GEMINI_PACK.BIN`).
@@ -187,8 +188,8 @@ Compara tu archivo con esta tabla (una app como «Hash Droid» en el móvil, o `
 
 | Archivo | Tamaño, bytes | SHA-256 |
 | --- | ---: | --- |
-| `X11-16L-FINAL-r6g-lamps.apk` | 75 751 458 | `c23f8e9b89bd9872aae1847e248090064d71bb4353f0277b5b2884b7bed12897` |
+| `X11-16L-FINAL-r6g-public.apk` | 75 751 458 | `f7fb198eb878d093541eaa3fb691a9c123835d4ed568fd1fa4a7c477ad57d6b4` |
 | `X11-49-Stock-ROLLBACK.apk` | 76 570 644 | `a60d307dac6250d9bceb1bb928d16fcac0f8b108e5c01c3fa3aebebcb58e8b1d` |
 | `voge900-MOTOHUB-1.0.3.apk` (proyecto de otra persona) | 66 869 596 | `f9cd6827bf17fe0b1f12a927e6b9da52076d3413777cea648237d530fb456db5` |
 
-La imagen dentro del APK del firmware (`GEMINI_PACK_16L_FINAL_R6G.BIN`): 78 865 408 bytes, SHA-256 `ac095903478850106ca941b64a3bd74025f69178d4ffbfbbb643363d1ff9be50`.
+La imagen dentro del APK del firmware (`GEMINI_PACK_16L_FINAL_R6G.BIN`): 78 865 408 bytes, SHA-256 `884896900f761e5360f8a0d5726a23d28c8a4a4f42a3a1572ee5db9b7649d9b8`.
